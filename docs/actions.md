@@ -10,7 +10,15 @@ Per-action inputs, outputs, and minimal examples for each of the five actions. F
 
 ## create-prerelease
 
-![Diagram explaining the create-prerelease action](./create-prerelease.png)
+Every merge to `main` deploys to staging and then cuts a prerelease tag (versioned from `release-version` — e.g. the current UTC date/time), so prereleases pile up as a chain on `main`. Production keeps running the last *promoted* release until [`perform-pre-release`](#perform-pre-release--perform-post-release) promotes one.
+
+```mermaid
+flowchart LR
+  C1["2024-01-03_12_34<br/><b>latest</b> · on production"]
+  C2["2024-01-05_23_34<br/>prerelease"]
+  C3["2024-01-06_08_41<br/>prerelease · on staging"]
+  C1 -->|merge to main| C2 -->|merge to main| C3
+```
 
 ### Inputs
 
@@ -86,7 +94,54 @@ jobs:
 
 ## perform-pre-release & perform-post-release
 
-![Diagram explaining the perform-pre-release and perform-post-release actions](./perform-pre-post-release.png)
+The two actions wrap a production deployment: run `perform-pre-release` just before deploying the chosen release, and `perform-post-release` just after. In between, your own pipeline deploys to production (gate it with an approval).
+
+```mermaid
+flowchart TD
+  A["perform-pre-release(target)"] --> B{"does the release<br/>already exist?"}
+  B -->|"no — new release"| C["draft a release anchored<br/>to the target's commit"]
+  B -->|"yes — rollback / rollforward"| D["nothing to draft, continue"]
+  C --> E["deploy the target to production<br/>(your pipeline; gate with approval)"]
+  D --> E
+  E --> F["perform-post-release(release-id)"]
+  F --> G["delete the prereleases bundled<br/>into this release, and their tags"]
+  G --> H["point the 'latest' release at the target"]
+```
+
+A failed deploy leaves the draft from `perform-pre-release` behind; delete it before retrying.
+
+The three scenarios below all start from the prerelease chain produced above: `latest 2024-01-03_12_34`, with prereleases `2024-01-05_23_34` and `2024-01-06_08_41`. (`latest` = current stable, `rel` = superseded stable, `pre` = prerelease.)
+
+**Example 1 — promote an intermediate prerelease (`2024-01-05_23_34`)**
+
+```mermaid
+flowchart LR
+  B1["<b>before</b><br/>latest 2024-01-03_12_34<br/>pre 2024-01-05_23_34<br/>pre 2024-01-06_08_41"]
+  A1["<b>after</b><br/>rel 2024-01-03_12_34<br/><b>latest 2024-01-05_23_34</b><br/>pre 2024-01-06_08_41"]
+  B1 -->|"promote 2024-01-05_23_34 · delete its prerelease"| A1
+```
+
+**Example 2 — promote the head prerelease (`2024-01-06_08_41`)**
+
+```mermaid
+flowchart LR
+  B2["<b>before</b><br/>latest 2024-01-03_12_34<br/>pre 2024-01-05_23_34<br/>pre 2024-01-06_08_41"]
+  A2["<b>after</b><br/>rel 2024-01-03_12_34<br/><b>latest 2024-01-06_08_41</b>"]
+  B2 -->|"promote 2024-01-06_08_41 · delete prereleases 05_23_34 + 06_08_41 and their tags"| A2
+```
+
+The draft's notes cover every prerelease since the last stable — here both `2024-01-05_23_34` and `2024-01-06_08_41`.
+
+**Example 3 — roll back to an existing release (`2024-01-03_12_34`)**
+
+```mermaid
+flowchart LR
+  B3["<b>before</b><br/>rel 2024-01-03_12_34<br/>latest 2024-01-06_08_41"]
+  A3["<b>after</b><br/><b>latest 2024-01-03_12_34</b><br/>rel 2024-01-06_08_41"]
+  B3 -->|"re-deploy 2024-01-03_12_34 · already exists, no draft"| A3
+```
+
+A rollforward back to `2024-01-06_08_41` uses the exact same steps.
 
 ### perform-pre-release inputs
 
