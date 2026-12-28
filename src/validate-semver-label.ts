@@ -1,6 +1,6 @@
 // src/validate-semver-label.ts
-import { ContextArgument } from "./context";
-import { SEMVER_LABEL_PREFIX, VALID_BUMPS, Bump, isBump } from "./semver";
+import { ContextArgument } from "./context.js";
+import { SEMVER_LABEL_PREFIX, VALID_BUMPS, Bump, isBump } from "./semver.js";
 
 /** Pure rule: exactly one recognised `semver:*` label. */
 export function assertSemverLabel(labels: string[]): Bump {

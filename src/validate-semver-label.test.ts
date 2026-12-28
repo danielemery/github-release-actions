@@ -1,7 +1,7 @@
 // src/validate-semver-label.test.ts
 import { describe, it, expect } from "vitest";
-import { ContextArgument } from "./context";
-import { assertSemverLabel, validateSemverLabel } from "./validate-semver-label";
+import { ContextArgument } from "./context.js";
+import { assertSemverLabel, validateSemverLabel } from "./validate-semver-label.js";
 
 function fakeContext({ labels = [] }: { labels?: string[] }) {
   return {

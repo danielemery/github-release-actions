@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.collectPrereleases = collectPrereleases;
 const DEFAULT_MAX_PAGE_SEARCH = 5;
 /**
  * Collect all prereleases, splitting those newer and older than a given tag into two separate lists.
@@ -10,7 +7,7 @@ const DEFAULT_MAX_PAGE_SEARCH = 5;
  * @param maxPageSearch The maximum number of pages to look back through for prereleases. Default is 5.
  * @returns The list of prereleases and the number of newer prereleases found (and skipped).
  */
-async function collectPrereleases({ octokit, context, logger }, excludePrereleasesAheadOfTag, maxPageSearch = DEFAULT_MAX_PAGE_SEARCH) {
+export async function collectPrereleases({ octokit, context, logger }, excludePrereleasesAheadOfTag, maxPageSearch = DEFAULT_MAX_PAGE_SEARCH) {
     const { owner, repo } = context.repo;
     // Collect all prereleases (within the max page limit)
     const releasesIterator = octokit.paginate.iterator(octokit.rest.repos.listReleases, {

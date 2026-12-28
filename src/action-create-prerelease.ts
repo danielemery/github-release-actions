@@ -1,7 +1,7 @@
 import * as github from "@actions/github";
 import * as core from "@actions/core";
-import { createContext } from "./context";
-import { createPrerelease } from "./create-prerelease";
+import { createContext } from "./context.js";
+import { createPrerelease } from "./create-prerelease.js";
 
 const githubToken = core.getInput("github-token");
 const tag = core.getInput("release-version");

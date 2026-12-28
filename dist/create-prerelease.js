@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.createPrerelease = createPrerelease;
-async function createPrerelease({ octokit, context, logger }, tag) {
+export async function createPrerelease({ octokit, context, logger }, tag) {
     const { owner, repo } = context.repo;
     await octokit.rest.git.createRef({
         owner,

@@ -1,8 +1,8 @@
 // src/action-calculate-prerelease-version.ts
 import * as github from "@actions/github";
 import * as core from "@actions/core";
-import { createContext } from "./context";
-import { calculatePrereleaseVersion } from "./calculate-prerelease-version";
+import { createContext } from "./context.js";
+import { calculatePrereleaseVersion } from "./calculate-prerelease-version.js";
 
 const githubToken = core.getInput("github-token");
 const bump = core.getInput("bump") || undefined;

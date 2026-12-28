@@ -1,4 +1,4 @@
-import { ContextArgument } from "./context";
+import { ContextArgument } from "./context.js";
 
 const DEFAULT_MAX_PAGE_SEARCH = 5;
 
