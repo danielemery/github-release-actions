@@ -9,7 +9,7 @@ review before starting the next. Delete this file when the branch is done.
 
 - [x] 1. Safe updates: in-range npm packages, `.nvmrc`, `flake.lock`, own action
       pins to v0.5.1
-- [ ] 2. `actions/checkout` v4 -> v7 (needs runner >= 2.327.1; v7 blocks fork PR
+- [x] 2. `actions/checkout` v4 -> v7 (needs runner >= 2.327.1; v7 blocks fork PR
       checkout under `pull_request_target`/`workflow_run`, neither used here)
 - [ ] 3. `actions/setup-node` v4 -> v7 (automatic npm caching only applies with a
       `packageManager` field, which is not set here)

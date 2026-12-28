@@ -9,7 +9,7 @@ jobs:
   validate-semver-label:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Uses the local version of the action so every PR also smoke-tests the
       # built dist/ it is about to ship.
