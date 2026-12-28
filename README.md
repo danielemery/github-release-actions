@@ -54,7 +54,7 @@ jobs:
         run: echo "Created artifacts deployed to staging environment"
 
       - name: Create release
-        uses: danielemery/github-release-actions/create-prerelease@v0.5.0
+        uses: danielemery/github-release-actions/create-prerelease@v0.5.1
         with:
           release-version: ${{ env.RELEASE_VERSION }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -78,7 +78,7 @@ jobs:
     environment: staging
     steps:
       - name: Calculate prerelease version
-        uses: danielemery/github-release-actions/calculate-prerelease-version@v0.5.0
+        uses: danielemery/github-release-actions/calculate-prerelease-version@v0.5.1
         id: calculate_version
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -90,7 +90,7 @@ jobs:
         run: echo "Created artifacts deployed to staging environment"
 
       - name: Create release
-        uses: danielemery/github-release-actions/create-prerelease@v0.5.0
+        uses: danielemery/github-release-actions/create-prerelease@v0.5.1
         with:
           # The v-prefixed tag output, NOT the bare version output.
           release-version: ${{ steps.calculate_version.outputs.tag }}
@@ -139,7 +139,7 @@ jobs:
       is-existing-release: ${{ steps.pre_release.outputs.is-existing-release }}
     steps:
       - name: Perform pre-release actions
-        uses: danielemery/github-release-actions/perform-pre-release@v0.5.0
+        uses: danielemery/github-release-actions/perform-pre-release@v0.5.1
         id: pre_release
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -156,7 +156,7 @@ jobs:
         run: echo "Deployed ${{github.ref_name}} to production"
 
       - name: Perform post-release actions
-        uses: danielemery/github-release-actions/perform-post-release@v0.5.0
+        uses: danielemery/github-release-actions/perform-post-release@v0.5.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           release-id: ${{ needs.prepare-production-deployment.outputs.release-id }}
@@ -168,7 +168,7 @@ With date tags the production release keeps the tag it was given at prerelease t
 
 ```yml
 - name: Perform pre-release actions
-  uses: danielemery/github-release-actions/perform-pre-release@v0.5.0
+  uses: danielemery/github-release-actions/perform-pre-release@v0.5.1
   id: pre_release
   with:
     github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -207,7 +207,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Validate semver label
-        uses: danielemery/github-release-actions/validate-semver-label@v0.5.0
+        uses: danielemery/github-release-actions/validate-semver-label@v0.5.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -249,7 +249,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Calculate prerelease version
-        uses: danielemery/github-release-actions/calculate-prerelease-version@v0.5.0
+        uses: danielemery/github-release-actions/calculate-prerelease-version@v0.5.1
         id: calculate_version
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
