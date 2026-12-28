@@ -34,6 +34,8 @@ This repository uses the semver scheme to release itself, so its own workflows a
 
 The tag and release are created on the commit the workflow ran on (`github.sha`). Because `release-version` is used verbatim, semver flows must pass the **v-prefixed** `tag`/`base-tag` outputs of `calculate-prerelease-version` — `calculate-prerelease-version` only recognises `v`-prefixed tags, so a bare version here would create a tag invisible to subsequent calculations.
 
+Re-running with the same `release-version` after a partial failure is safe: whatever already exists on that commit is kept and only the missing parts are created. If the tag already exists on a different commit, the action fails. To keep the version the same, run `calculate-prerelease-version` in its own job and use "Re-run failed jobs"; recalculating it would move on to the next version.
+
 #### Example Usage in a job (date tags)
 
 ```yml
