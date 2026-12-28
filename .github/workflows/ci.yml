@@ -19,3 +19,6 @@ jobs:
       - run: npm run build
       - name: Ensure committed dist/ is up to date
         run: git add -A dist && git diff --cached --exit-code -- dist/
+      - run: npm ci --omit dev
+      - name: Ensure committed node_modules/ matches the lockfile
+        run: git add -A node_modules && git diff --cached --stat --exit-code -- node_modules/

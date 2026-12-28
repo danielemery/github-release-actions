@@ -295,7 +295,7 @@ Since the node modules need to be commited to the repo the usual process is:
 5. Run `npm ci --omit dev` to remove the dev dependencies
 6. Commit the changes to the repo
 
-CI fails if the committed `dist/` does not match a fresh build, so a forgotten build step is caught on the PR.
+CI fails if the committed `dist/` does not match a fresh build, or the committed `node_modules/` does not match a fresh `npm ci --omit dev`, so a forgotten step is caught on the PR.
 
 ## Releasing
 
