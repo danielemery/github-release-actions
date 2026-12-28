@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "labels": ["semver:patch"],
+  "nix": {
+    "enabled": true,
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": ["* * 1 * *"]
+    }
+  },
+  "packageRules": [
+    {
+      "description": "Group Node.js updates and hold them on 24, the newest runtime the GitHub Actions runner accepts. See AGENTS.md for how to move to a newer version.",
+      "matchPackageNames": ["node", "@types/node", "@tsconfig/node24"],
+      "groupName": "node",
+      "allowedVersions": "<25"
+    },
+    {
+      "description": "Renovate treats moving to the next @tsconfig/nodeXX package as a replacement, which allowedVersions does not cover.",
+      "matchPackageNames": ["@tsconfig/node24"],
+      "matchUpdateTypes": ["replacement"],
+      "enabled": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Keep the README examples in step with this repository's own action pins in the release workflows.",
+      "managerFilePatterns": ["/^README\\.md$/"],
+      "matchStrings": [
+        "uses: danielemery/github-release-actions/[a-z-]+@(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "danielemery/github-release-actions",
+      "datasourceTemplate": "github-tags"
+    }
+  ]
+}

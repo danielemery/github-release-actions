@@ -7,7 +7,7 @@ the branch is done.
 - [x] 1. CI check that the committed `node_modules/` matches the lockfile.
       Renovate updates `package-lock.json` but not `node_modules/`, so without
       this its PRs could pass CI while shipping old packages.
-- [ ] 2. `renovate.json`, following the conventions in the operator's other
+- [x] 2. `renovate.json`, following the conventions in the operator's other
       repos. Keep `.nvmrc`, `@types/node` and `@tsconfig/node24` on 24 (see
       `AGENTS.md`); Renovate's defaults want to replace `@tsconfig/node24` with
       `@tsconfig/node26`.

@@ -297,6 +297,8 @@ Since the node modules need to be commited to the repo the usual process is:
 
 CI fails if the committed `dist/` does not match a fresh build, or the committed `node_modules/` does not match a fresh `npm ci --omit dev`, so a forgotten step is caught on the PR.
 
+Renovate does not update the committed `node_modules/`, so its PRs that change production packages fail this check. To fix one, check out its branch, run `npm ci --omit dev` and commit the result.
+
 ## Releasing
 
 This repository releases itself using its own actions via the workflows linked in [Versioning schemes](#versioning-schemes). The release workflows pin to the **previous** release tag rather than using the local versions, so a broken change cannot break its own release path. `validate-pr.yml` does the opposite deliberately: it runs the local build of `validate-semver-label`, so every PR also smoke-tests the freshly built `dist/`.
@@ -307,4 +309,4 @@ The process:
 2. Merge the PR: the Release Candidate workflow cuts the next `vX.Y.Z-rc.N` tag and prerelease automatically.
 3. Test the prerelease tag in a downstream project.
 4. Run the Release Stable workflow (from any branch), pasting the prerelease version to promote (e.g. `v0.5.0-rc.1`). The stable tag is derived automatically and created on the prerelease's commit, the release is published, and the intermediate rc releases and tags are cleaned up.
-5. In a follow-up PR, bump the pinned action versions in the release workflows to the new release.
+5. Merge the follow-up PR Renovate raises to bump the pinned action versions in the release workflows and this README to the new release.
