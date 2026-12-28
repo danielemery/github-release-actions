@@ -20,6 +20,7 @@ Once the runner supports a newer version, move all of these in one commit:
 - `nodejs_24` in `flake.nix`
 - `@types/node` and `@tsconfig/node24` in `package.json`, and the `extends` path
   in `tsconfig.json`
+- the `node` rules in `renovate.json`, which hold updates on 24
 
 To check support, look for the accepted `node*` values in
 `src/Runner.Worker/ActionManifestManager.cs` in the `actions/runner` repository.
