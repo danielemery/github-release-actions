@@ -18,7 +18,7 @@ review before starting the next. Delete this file when the branch is done.
       with no `require` export, so the project must move to ESM: `"type":
       "module"` and `.js` extensions on relative imports. One commit, as the
       migration is shared. Clears the `undici`/`@fastify/busboy` audit findings.
-- [ ] 6. `typescript` 5.9 -> 7.1. Check the emitted `dist` diff.
+- [x] 6. `typescript` 5.9 -> 7.1. Check the emitted `dist` diff.
 
 Held back: `@types/node` stays on 24.x to match the `node24` action runtime. The
 Renovate config should restrict it, `.nvmrc` and `nodejs_24` likewise.
