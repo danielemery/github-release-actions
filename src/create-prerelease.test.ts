@@ -9,7 +9,7 @@ const TAG = "v1.1.0-rc.0";
 function fakeContext({ sha = "abc123" }: { sha?: string } = {}) {
   const tags = new Map<string, string>();
   const releases = new Map<string, Record<string, unknown>>();
-  const failOnce = { createRelease: false };
+  const failOnce: { createRef?: unknown; createRelease?: unknown } = {};
   const calls: string[] = [];
   const ctx = {
     octokit: {
@@ -28,6 +28,11 @@ function fakeContext({ sha = "abc123" }: { sha?: string } = {}) {
           },
           createRef: async (args: { ref: string; sha: string }) => {
             calls.push("createRef");
+            if (failOnce.createRef) {
+              const error = failOnce.createRef;
+              failOnce.createRef = undefined;
+              throw error;
+            }
             const name = args.ref.replace(/^refs\/tags\//, "");
             if (tags.has(name)) throw { status: 422 };
             tags.set(name, args.sha);
@@ -43,8 +48,9 @@ function fakeContext({ sha = "abc123" }: { sha?: string } = {}) {
           createRelease: async (args: { tag_name: string }) => {
             calls.push("createRelease");
             if (failOnce.createRelease) {
-              failOnce.createRelease = false;
-              throw { status: 500 };
+              const error = failOnce.createRelease;
+              failOnce.createRelease = undefined;
+              throw error;
             }
             const release = { ...args, html_url: "http://release/1" };
             releases.set(args.tag_name, release);
@@ -79,7 +85,7 @@ describe("createPrerelease", () => {
 
   it("creates only the release when re-run after release creation failed", async () => {
     const { ctx, tags, releases, failOnce, calls } = fakeContext();
-    failOnce.createRelease = true;
+    failOnce.createRelease = { status: 500 };
     await expect(createPrerelease(ctx, TAG)).rejects.toMatchObject({
       status: 500,
     });
@@ -108,6 +114,52 @@ describe("createPrerelease", () => {
     );
     expect(calls).toEqual([]);
     expect(tags.get(TAG)).toBe("fff999");
+  });
+
+  it("explains a refused tag with the likely causes and response details", async () => {
+    const { ctx, failOnce, calls } = fakeContext();
+    const refusal = Object.assign(
+      new Error("Resource not accessible by integration"),
+      {
+        status: 403,
+        response: {
+          headers: {
+            "x-accepted-github-permissions": "contents=write; workflows=write",
+            "x-github-request-id": "ABCD:1234",
+          },
+        },
+      }
+    );
+    failOnce.createRef = refusal;
+    const error = await createPrerelease(ctx, TAG).catch((e) => e);
+    expect(error.message).toContain(`refused to create tag ${TAG} (403)`);
+    expect(error.message).toContain("Resource not accessible by integration");
+    expect(error.message).toContain("contents: write");
+    expect(error.message).toContain(".github/workflows/");
+    expect(error.message).toContain("contents=write; workflows=write");
+    expect(error.message).toContain("ABCD:1234");
+    expect(error.cause).toBe(refusal);
+    expect(calls).toEqual(["createRef"]);
+  });
+
+  it("explains a refused release reported as a 404", async () => {
+    const { ctx, failOnce } = fakeContext();
+    failOnce.createRelease = Object.assign(new Error("Not Found"), {
+      status: 404,
+    });
+    await expect(createPrerelease(ctx, TAG)).rejects.toThrow(
+      /refused to create release .*404.*Not Found[^]*not reported/
+    );
+  });
+
+  it("passes other 403s through unchanged", async () => {
+    const { ctx, failOnce } = fakeContext();
+    const rateLimit = Object.assign(
+      new Error("You have exceeded a secondary rate limit"),
+      { status: 403 }
+    );
+    failOnce.createRef = rateLimit;
+    await expect(createPrerelease(ctx, TAG)).rejects.toBe(rateLimit);
   });
 
   it("does not treat a draft as the existing prerelease", async () => {

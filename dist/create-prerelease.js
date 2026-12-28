@@ -1,6 +1,28 @@
 import { findRelease } from "./find-release.js";
 import { resolveTagCommit } from "./resolve-tag-commit.js";
 /**
+ * Add the likely causes and GitHub's response details to a refused write.
+ * GitHub reports missing token permissions as either a 403 or a 404. Any other
+ * error is returned unchanged.
+ */
+function explainRefusal(error, action) {
+    const { status, message, response } = error;
+    const isRefusal = status === 404 ||
+        (status === 403 && /not accessible by/i.test(message ?? ""));
+    if (!isRefusal) {
+        return error;
+    }
+    const headers = response?.headers ?? {};
+    return new Error(`GitHub refused to ${action} (${status}): ${message}\n` +
+        `Likely causes:\n` +
+        `- The job is missing the 'contents: write' permission.\n` +
+        `- Files under .github/workflows/ differ between this commit and the default branch. ` +
+        `GITHUB_TOKEN cannot be allowed to do this; pass a personal access token or ` +
+        `GitHub App token with the 'Workflows' write permission as github-token.\n` +
+        `Accepted permissions: ${headers["x-accepted-github-permissions"] ?? "not reported"}, ` +
+        `request id: ${headers["x-github-request-id"] ?? "not reported"}`, { cause: error });
+}
+/**
  * Create a tag and prerelease on the commit the workflow ran on.
  *
  * Safe to re-run after a partial failure: an existing tag on the same commit
@@ -22,20 +44,28 @@ export async function createPrerelease({ octokit, context, logger }, tag) {
         }
     }
     else {
-        await octokit.rest.git.createRef({
+        await octokit.rest.git
+            .createRef({
             owner,
             repo,
             ref: `refs/tags/${tag}`,
             sha: context.sha,
+        })
+            .catch((e) => {
+            throw explainRefusal(e, `create tag ${tag}`);
         });
     }
-    const newRelease = await octokit.rest.repos.createRelease({
+    const newRelease = await octokit.rest.repos
+        .createRelease({
         owner,
         repo,
         prerelease: true,
         tag_name: tag,
         name: tag,
         generate_release_notes: true,
+    })
+        .catch((e) => {
+        throw explainRefusal(e, `create release ${tag}`);
     });
     logger.info(`Created prerelease: ${newRelease.data.html_url}`);
 }

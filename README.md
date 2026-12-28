@@ -36,6 +36,8 @@ The tag and release are created on the commit the workflow ran on (`github.sha`)
 
 Re-running with the same `release-version` after a partial failure is safe: whatever already exists on that commit is kept and only the missing parts are created. If the tag already exists on a different commit, the action fails. To keep the version the same, run `calculate-prerelease-version` in its own job and use "Re-run failed jobs"; recalculating it would move on to the next version.
 
+GitHub can refuse to create the tag or release with `403 Resource not accessible by integration`, even with `contents: write`, when files under `.github/workflows/` differ between the commit and the default branch, for example because another PR changing a workflow was merged in the meantime. `GITHUB_TOKEN` cannot be given the permission this needs. If you hit it, pass a personal access token or GitHub App token with the `Workflows` write permission as `github-token` and re-run. Unlike `GITHUB_TOKEN`, such a token also triggers any workflows that listen for new tags or releases.
+
 #### Example Usage in a job (date tags)
 
 ```yml

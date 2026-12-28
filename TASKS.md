@@ -6,7 +6,7 @@ file when the branch is done.
 - [x] 1. Make `create-prerelease` safe to re-run: keep a tag already on the same
       commit, create the release if missing, fail if the tag is on a different
       commit.
-- [ ] 2. Explain the 403: when creating the tag is refused, fail with a message
+- [x] 2. Explain the 403: when creating the tag is refused, fail with a message
       giving the likely cause and fix, plus GitHub's response details
       (`x-accepted-github-permissions`, request id). Document it in the README.
 
