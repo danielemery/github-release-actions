@@ -1,6 +1,6 @@
 // src/calculate-prerelease-version.test.ts
 import { describe, it, expect } from "vitest";
-import { ContextArgument } from "./context";
+import { ContextArgument } from "./context.js";
 import {
   parseVersion,
   findLatestStable,
@@ -11,7 +11,7 @@ import {
   findMaxPrereleaseBase,
   getBumpFromLabels,
   calculatePrereleaseVersion,
-} from "./calculate-prerelease-version";
+} from "./calculate-prerelease-version.js";
 
 function fakeContext({ tags = [], labels = [] }: { tags?: string[]; labels?: string[] }) {
   const warnings: string[] = [];

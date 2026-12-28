@@ -1,5 +1,5 @@
-import { ContextArgument } from "./context";
-import { findRelease } from "./find-release";
+import { ContextArgument } from "./context.js";
+import { findRelease } from "./find-release.js";
 
 /**
  * Resolve the commit sha a tag points at, dereferencing annotated tags.

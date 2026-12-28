@@ -1,8 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.performPostRelease = performPostRelease;
-const collect_prereleases_1 = require("./collect-prereleases");
-async function performPostRelease({ octokit, context, logger }, targetReleaseId) {
+import { collectPrereleases } from "./collect-prereleases.js";
+export async function performPostRelease({ octokit, context, logger }, targetReleaseId) {
     const { owner, repo } = context.repo;
     logger.info(`Fetching target release (${targetReleaseId})`);
     const { data: targetRelease } = await octokit.rest.repos.getRelease({
@@ -31,7 +28,7 @@ async function performPostRelease({ octokit, context, logger }, targetReleaseId)
             logger.debug(`Tag ${targetRelease.tag_name} does not exist yet, comparing against ${targetRelease.target_commitish}`);
             comparisonRef = targetRelease.target_commitish;
         }
-        const { olderPrereleases, newerPrereleases } = await (0, collect_prereleases_1.collectPrereleases)({ octokit, context, logger }, comparisonRef);
+        const { olderPrereleases, newerPrereleases } = await collectPrereleases({ octokit, context, logger }, comparisonRef);
         // Delete all these prereleases
         logger.info(`Found ${olderPrereleases.length} older prereleases to cleanup, ${newerPrereleases.length} newer prereleases to update release notes for.`);
         for (const prerelease of olderPrereleases) {

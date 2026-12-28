@@ -3,8 +3,8 @@
  * Calculate a prerelease version from existing tags and a requested bump.
  *   PR merge -> v1.2.3-unstable.0 -> production release -> v1.2.3 (stable)
  */
-import { ContextArgument } from "./context";
-import { SEMVER_LABEL_PREFIX, VALID_BUMPS, Bump, isBump } from "./semver";
+import { ContextArgument } from "./context.js";
+import { SEMVER_LABEL_PREFIX, VALID_BUMPS, Bump, isBump } from "./semver.js";
 
 const STABLE_TAG = /^v(\d+)\.(\d+)\.(\d+)$/;
 const VALID_IDENTIFIER = /^[0-9A-Za-z-]+$/;

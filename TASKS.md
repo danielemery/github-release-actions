@@ -14,7 +14,7 @@ review before starting the next. Delete this file when the branch is done.
 - [x] 3. `actions/setup-node` v4 -> v7 (automatic npm caching only applies with a
       `packageManager` field, which is not set here)
 - [x] 4. `vitest` 4 -> 5
-- [ ] 5. `@actions/core` 2 -> 3 and `@actions/github` 7 -> 9. Both are ESM-only
+- [x] 5. `@actions/core` 2 -> 3 and `@actions/github` 7 -> 9. Both are ESM-only
       with no `require` export, so the project must move to ESM: `"type":
       "module"` and `.js` extensions on relative imports. One commit, as the
       migration is shared. Clears the `undici`/`@fastify/busboy` audit findings.

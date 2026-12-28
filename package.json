@@ -1,6 +1,7 @@
 {
   "name": "github-release-actions",
   "description": "Optinionated set of github release actions for tagging and deployments",
+  "type": "module",
   "scripts": {
     "build": "tsc",
     "test": "vitest run"
@@ -16,8 +17,8 @@
   },
   "homepage": "https://github.com/danielemery/github-release-actions#readme",
   "dependencies": {
-    "@actions/core": "^2.0.1",
-    "@actions/github": "^7.0.0"
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.3",

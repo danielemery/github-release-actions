@@ -1,8 +1,8 @@
 // src/action-validate-semver-label.ts
 import * as github from "@actions/github";
 import * as core from "@actions/core";
-import { createContext } from "./context";
-import { validateSemverLabel } from "./validate-semver-label";
+import { createContext } from "./context.js";
+import { validateSemverLabel } from "./validate-semver-label.js";
 
 const githubToken = core.getInput("github-token");
 const labelsOverride = core.getInput("labels-override") || undefined;

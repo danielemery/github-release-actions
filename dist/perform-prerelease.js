@@ -1,8 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.deriveStableTag = deriveStableTag;
-exports.performPreRelease = performPreRelease;
-const find_release_1 = require("./find-release");
+import { findRelease } from "./find-release.js";
 /**
  * Resolve the commit sha a tag points at, dereferencing annotated tags.
  * Returns null if the tag does not exist.
@@ -39,11 +35,11 @@ async function resolveTagCommit({ octokit, context }, tagName) {
  * v1.2.3-rc.2 -> v1.2.3. Returns null for anything that is not a
  * v-prefixed semver prerelease tag.
  */
-function deriveStableTag(prereleaseTagName) {
+export function deriveStableTag(prereleaseTagName) {
     const match = prereleaseTagName.match(/^(v\d+\.\d+\.\d+)-[0-9A-Za-z-]+\.\d+$/);
     return match ? match[1] : null;
 }
-async function performPreRelease({ octokit, context, logger }, targetTagName, 
+export async function performPreRelease({ octokit, context, logger }, targetTagName, 
 /**
  * When promoting a semver prerelease to its stable release, set to true to
  * derive the stable tag from the prerelease tag (e.g. v1.2.3-rc.2 ->
@@ -61,7 +57,7 @@ promoteToStable = false) {
         }
         stableTagName = derived;
     }
-    const targetRelease = await (0, find_release_1.findRelease)({ octokit, context, logger }, targetTagName);
+    const targetRelease = await findRelease({ octokit, context, logger }, targetTagName);
     if (!targetRelease) {
         throw new Error(`No release found for tag: ${targetTagName}`);
     }

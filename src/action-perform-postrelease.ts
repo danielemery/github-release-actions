@@ -1,7 +1,7 @@
 import * as github from "@actions/github";
 import * as core from "@actions/core";
-import { createContext } from "./context";
-import { performPostRelease } from "./perform-postrelease";
+import { createContext } from "./context.js";
+import { performPostRelease } from "./perform-postrelease.js";
 
 const githubToken = core.getInput("github-token");
 const releaseId = core.getInput("release-id");

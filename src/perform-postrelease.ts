@@ -1,5 +1,5 @@
-import { ContextArgument } from "./context";
-import { collectPrereleases } from "./collect-prereleases";
+import { ContextArgument } from "./context.js";
+import { collectPrereleases } from "./collect-prereleases.js";
 
 export async function performPostRelease(
   { octokit, context, logger }: ContextArgument,

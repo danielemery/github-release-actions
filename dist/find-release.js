@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.findRelease = findRelease;
 const DEFAULT_MAX_PAGE_SEARCH = 5;
 /**
  * Find the release with the given tag name.
@@ -9,7 +6,7 @@ const DEFAULT_MAX_PAGE_SEARCH = 5;
  * @param maxPageSearch The maximum number of pages to search through. Default is 5.
  * @returns The release if found, otherwise null.
  */
-async function findRelease({ octokit, context, logger }, targetTagName, maxPageSearch = DEFAULT_MAX_PAGE_SEARCH) {
+export async function findRelease({ octokit, context, logger }, targetTagName, maxPageSearch = DEFAULT_MAX_PAGE_SEARCH) {
     const { owner, repo } = context.repo;
     // Direct lookup first: unlike the list endpoint it is read-after-write
     // consistent, so a release created moments earlier is found reliably.

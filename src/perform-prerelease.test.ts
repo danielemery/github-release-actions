@@ -1,7 +1,7 @@
 // src/perform-prerelease.test.ts
 import { describe, it, expect } from "vitest";
-import { ContextArgument } from "./context";
-import { deriveStableTag, performPreRelease } from "./perform-prerelease";
+import { ContextArgument } from "./context.js";
+import { deriveStableTag, performPreRelease } from "./perform-prerelease.js";
 
 interface FakeRelease {
   tag_name: string;
