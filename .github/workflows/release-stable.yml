@@ -25,7 +25,7 @@ jobs:
       # The actions are pinned to the previous release so a broken change
       # cannot break its own release path.
       - name: Perform pre-release actions
-        uses: danielemery/github-release-actions/perform-pre-release@v0.5.1
+        uses: danielemery/github-release-actions/perform-pre-release@v0.5.2
         id: pre_release
         with:
           release-version: ${{ inputs.prerelease-version }}
@@ -35,7 +35,7 @@ jobs:
       # This repository has no deployment step: publishing the release IS the
       # deployment. Downstream projects would deploy between pre and post.
       - name: Perform post-release actions
-        uses: danielemery/github-release-actions/perform-post-release@v0.5.1
+        uses: danielemery/github-release-actions/perform-post-release@v0.5.2
         with:
           release-id: ${{ steps.pre_release.outputs.release-id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
